@@ -1,1 +1,17 @@
-{"name":"spid9y-cam","version":"0.1.0-beta.1","private":true,"type":"module","license":"GPL-2.0-only","scripts":{"start":"node native-server.mjs","test":"node --test native.test.mjs"},"engines":{"node":">=22"}}
+{
+  "name": "spid9y-cam",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "license": "GPL-2.0-only",
+  "scripts": {
+    "dev": "node native-server.mjs",
+    "start": "node native-server.mjs",
+    "build": "node --check native-server.mjs lib/usb-protocol.mjs lib/mpegts-muxer.mjs lib/ws-server.mjs lib/latency-tracker.mjs lib/latency-stats.mjs public/webgl-renderer.js public/native.js",
+    "lint": "node --check native-server.mjs lib/usb-protocol.mjs lib/mpegts-muxer.mjs lib/ws-server.mjs lib/latency-tracker.mjs lib/latency-stats.mjs public/webgl-renderer.js public/native.js",
+    "test": "node --test lib/*.test.mjs native.test.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

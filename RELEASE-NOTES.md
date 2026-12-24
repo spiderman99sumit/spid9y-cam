@@ -1,23 +1,21 @@
-# Spid9y Cam 0.1.0-beta.1
+# Spid9y Cam v2.0.0-beta.1
 
-First public beta of the free, open-source Android → Windows USB camera tool for OBS.
+Turn a compatible Android phone into a USB camera for OBS on Windows. This beta adds a direct OBS input over local UDP, a new browser monitor, and a 60 fps option on supported phones.
 
-## Downloads
+## Install or upgrade
 
-- **Spid9y-Cam-Windows.zip** — extract the entire folder, run Setup Runtime.cmd once, then Start Native Camera.cmd. Includes the signed APK, own code/scripts, and docs; runtime dependencies download separately from their publishers with hash checks.
-- **Spid9y-Cam-Android.apk** — signed Android app for manual installation if USB installation is blocked.
-- **SHA256SUMS.txt** — checksums for both assets.
+1. Download and extract **Spid9y-Cam-Windows.zip**. If you have an older Spid9y Cam receiver running, stop it from its old folder first.
+2. Run **Setup Runtime.cmd**. Connect one unlocked Android phone with USB debugging enabled.
+3. Run **Start Native Camera.cmd** to install or update the app and open the controls. Use **Spid9y-Cam-Android.apk** for a manual install if needed.
+4. Follow the [OBS setup guide](https://github.com/spiderman99sumit/spid9y-cam#add-the-feed-to-obs). Use **SHA256SUMS.txt** if you want to verify the downloads.
 
-## Features
+## What changed
 
-1080p / 16:9 / 30 fps target, native hardware H.264, front camera default, local browser controls, direct OBS Media Source, optional OBS Virtual Camera output, and optional native mirroring for that webcam output. No account, cloud relay, ads, watermark, or donation gate in this release.
+- The Windows receiver now packages H.264 for OBS directly and supports both UDP and HTTP inputs.
+- The local monitor shows camera controls, stream stats, and a generated test pattern you can try without a phone.
+- Compatible phones can try 1080p at 60 fps. Start at 30 fps if your phone or lens has trouble at 60 fps.
+- The launcher updates an older installed APK. The APK is signed with the same certificate as the first public beta.
 
-## Validation and limits
+## Beta testing
 
-The underlying native prototype was physically tested on a Redmi Note 9 Pro / Android 12 and Windows x64, including camera locks, 16:9 stream metadata, DirectShow output, and about 30 fps in short tests. Fresh runtime setup and generated-input receiver tests pass for the public code. The exact branded release APK needs additional device validation; see the compatibility table and issues for results.
-
-This is a prerelease, not a production compatibility guarantee. The app must stay visible with the phone unlocked. Video only. No iPhone support, proprietary Xiaomi processing, or separate named Spid9y virtual-camera driver. Optional webcam output shares OBS's virtual-camera device; do not run OBS's own virtual-camera output simultaneously. Native mirror processing preserves pixels but is not zero-overhead.
-
-## Support
-
-Bug reports and additional phone tests are welcome. Donations are not configured yet; no payment account is linked. Please read the setup guide before adding an OBS source.
+The Android build, Windows runtime setup, and automated receiver tests passed. This package has yet to be tested end to end on a physical phone with OBS. Spid9y Cam sends video only and needs the Android app to stay visible. If you find a problem, [report it here](https://github.com/spiderman99sumit/spid9y-cam/issues/new/choose).

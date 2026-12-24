@@ -20,7 +20,7 @@ Allow Camera permission. Close another app that is using the camera, keep Spid9y
 
 ## OBS Media Source is blank
 
-Confirm the web page says Camera live. Use http://127.0.0.1:8780/live.ts in a Media Source with Local File off and input format mpegts. Try disabling hardware decoding for that source. Allow a moment for a keyframe after reconnecting. Keep the phone app visible. Network buffering trades startup/latency for resilience; start at 1 MB.
+Confirm the control panel shows the camera feed. In OBS, add a Media Source, untick **Local File**, and choose input format `mpegts`. Copy the UDP URL from **OBS & Outputs** and start with **0 MB** network buffering. If UDP stays blank or stutters, try `http://127.0.0.1:8780/live.ts` with **1 MB** buffering. You can also try toggling hardware decoding for the source. Keep the phone app visible and allow a moment for the feed to catch up after reconnecting.
 
 ## It is not in the Video Capture Device dropdown
 
@@ -36,4 +36,4 @@ That is expected for this release. Keep the app visible and the screen unlocked.
 
 ## Reinstalling/upgrading
 
-Use signed APKs from the same release repository. A development APK may use a different signing key and cannot always replace a release APK. This public app uses a different Android package and different local ports from the private Pocket Cam prototype, so it can be installed separately. Stop old companion services when you are no longer using them.
+Run **Stop Native Camera.cmd** from the old Windows folder before you start the new one. The v2 launcher checks the version installed on the phone and updates the earlier public beta when needed. Use the signed APK from the same release as your Windows ZIP. A development APK uses a separate signing key, so Android may require you to uninstall the development app before installing the public release.

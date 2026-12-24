@@ -4,7 +4,7 @@
 
 Install Node.js 22+ and FFmpeg, then run `npm test`. The code has no npm runtime dependencies. `Setup Runtime.cmd` provides a pinned Windows runtime if desired; for tests add its tools folder to PATH.
 
-The integration test generates a real 1080p H.264 stream, supplies a simulated phone-control socket, reads the receiver's MJPEG and MPEG-TS endpoints, decodes the resulting stream, verifies controls, and checks cross-origin restrictions. It does not open a physical camera.
+The integration test feeds generated 1080p H.264 from a simulated phone, verifies camera commands, and checks the receiver's UDP, MPEG-TS, raw H.264, and MJPEG outputs. It also checks cross-origin restrictions. The test uses no physical camera.
 
 ## Android build
 
